@@ -1,0 +1,11 @@
+#ifndef __GOWIN_VEXRISCV_SOC_H__
+#define __GOWIN_VEXRISCV_SOC_H__
+
+/* Source of Truth: docs/memory_map.md */
+#define GOWIN_SOC_ROM_BASE    0x00000000UL
+#define GOWIN_SOC_SRAM_BASE   0x20000000UL
+#define GOWIN_SOC_UART0_BASE  0x40000000UL
+#define GOWIN_SOC_GPIO0_BASE  0x40001000UL
+#define GOWIN_SOC_CLINT_BASE  0x40010000UL
+
+#endif /* __GOWIN_VEXRISCV_SOC_H__ */

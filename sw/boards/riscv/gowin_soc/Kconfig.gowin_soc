@@ -1,0 +1,2 @@
+config BOARD_GOWIN_SOC
+	select SOC_GOWIN_VEXRISCV

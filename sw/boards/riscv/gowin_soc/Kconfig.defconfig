@@ -1,0 +1,9 @@
+if BOARD_GOWIN_SOC
+
+config SYS_CLOCK_HW_CYCLES_PER_SEC
+	default 27000000
+
+config SYS_CLOCK_TICKS_PER_SEC
+	default 100
+
+endif # BOARD_GOWIN_SOC

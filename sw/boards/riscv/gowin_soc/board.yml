@@ -1,0 +1,6 @@
+board:
+  name: gowin_soc
+  full_name: Tang Primer 20K Dock (Gowin GW2A-18 VexRiscv SoC)
+  vendor: sipeed
+  socs:
+    - name: gowin_vexriscv

@@ -1,0 +1,35 @@
+# Gowin EDA build outputs
+impl/
+*.gprj
+*.gprj.user
+*.fs
+*.binx
+*.vg
+*.db
+*.log
+firmware.hex
+
+# Generated VexRiscv Verilog & RegFile init
+# (Committed by default so FPGA synthesis works without running sbt;
+#  uncomment below if you prefer regenerating via hw/ip/GenGowinZephyr.scala)
+# hw/ip/VexRiscv.v
+# VexRiscv.v_toplevel_RegFilePlugin_regFile.bin
+
+# Software build artifacts (Zephyr & Baremetal)
+sw/app/build*/
+sw/baremetal/*.elf
+sw/baremetal/*.bin
+sw/baremetal/*.hex
+sw/baremetal/*.dis
+sw/baremetal/*.o
+sw/baremetal/*.map
+
+# Python / OS / Editor
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/

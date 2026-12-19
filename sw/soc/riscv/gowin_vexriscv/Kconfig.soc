@@ -1,0 +1,12 @@
+config SOC_GOWIN_VEXRISCV
+	bool
+	select RISCV
+	select RISCV_ISA_RV32I
+	select RISCV_ISA_EXT_M
+	select RISCV_ISA_EXT_ZICSR
+	select RISCV_PRIVILEGED
+	select ATOMIC_OPERATIONS_C
+	select INCLUDE_RESET_VECTOR
+
+config SOC
+	default "gowin_vexriscv" if SOC_GOWIN_VEXRISCV

@@ -1,0 +1,4 @@
+family:
+  - name: gowin_riscv
+    socs:
+      - name: gowin_vexriscv

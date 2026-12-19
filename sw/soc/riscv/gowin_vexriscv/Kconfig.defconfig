@@ -1,0 +1,6 @@
+if SOC_GOWIN_VEXRISCV
+
+config NUM_IRQS
+	default 16
+
+endif # SOC_GOWIN_VEXRISCV

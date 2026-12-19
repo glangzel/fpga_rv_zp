@@ -1,0 +1,81 @@
+/* ============================================================================
+ * DeviceTree for Tang Primer 20K Dock — VexRiscv SoC
+ * Source of Truth: docs/memory_map.md
+ * ============================================================================ */
+/dts-v1/;
+
+/ {
+	#address-cells = <1>;
+	#size-cells = <1>;
+	model = "Tang Primer 20K Dock VexRiscv SoC";
+	compatible = "sipeed,gowin-vexriscv-soc";
+
+	chosen {
+		zephyr,console = &uart0;
+		zephyr,shell-uart = &uart0;
+		zephyr,flash = &rom0;
+		zephyr,sram = &sram0;
+	};
+
+	cpus {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		cpu0: cpu@0 {
+			device_type = "cpu";
+			compatible = "riscv";
+			riscv,isa-base = "rv32i";
+			riscv,isa-extensions = "i", "m", "zicsr";
+			clock-frequency = <27000000>;
+			reg = <0>;
+
+			cpu0_intc: interrupt-controller {
+				compatible = "riscv,cpu-intc";
+				#interrupt-cells = <1>;
+				interrupt-controller;
+			};
+		};
+	};
+
+	soc {
+		#address-cells = <1>;
+		#size-cells = <1>;
+		compatible = "simple-bus";
+		ranges;
+
+		/* ROM (64 KB BSRAM, Reset Vector: 0x0000_0000) */
+		rom0: flash@0 {
+			compatible = "soc-nv-flash";
+			reg = <0x00000000 0x00010000>;
+		};
+
+		/* SRAM (16 KB BSRAM, Main RAM: 0x2000_0000) */
+		sram0: memory@20000000 {
+			compatible = "mmio-sram";
+			reg = <0x20000000 0x00004000>;
+		};
+
+		/* UART0: NS16550 Compatible (Base: 0x4000_0000, 115200 bps) */
+		uart0: serial@40000000 {
+			compatible = "ns16550";
+			reg = <0x40000000 0x00001000>;
+			clock-frequency = <27000000>;
+			current-speed = <115200>;
+			reg-shift = <2>;
+			interrupt-parent = <&cpu0_intc>;
+			interrupts = <11>;
+			status = "okay";
+		};
+
+		/* CLINT: RISC-V Machine Timer (Base: 0x4001_0000)
+		 * mtime    @ 0x4001_BFF8 (8 bytes)
+		 * mtimecmp @ 0x4001_4000 (8 bytes)
+		 */
+		mtimer: timer@4001bff8 {
+			compatible = "riscv,machine-timer";
+			reg = <0x4001bff8 0x8 0x40014000 0x8>;
+			reg-names = "mtime", "mtimecmp";
+			interrupts-extended = <&cpu0_intc 7>;
+		};
+	};
+};
