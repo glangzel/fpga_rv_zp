@@ -195,7 +195,9 @@ openFPGALoader -b tangprimer20k impl/pnr/gowin_vexriscv_soc.fs
 ```
 *(※電源断後も保持する場合は Gowin 公式 `programmer_cli -d GW2A-18C -r 8 --fsFile impl/pnr/gowin_vexriscv_soc.fs` で外部 SPI Flash へ書き込んでください。詳細は [`docs/build_and_flash.md`](docs/build_and_flash.md) を参照。)*
 
-シリアル端末（`picocom -b 115200 /dev/ttyUSB1` または TeraTerm）で以下を体験できます：
+シリアル端末（`picocom -b 115200 /dev/ttyUSBx` または TeraTerm）で以下を体験できます：
+
+> Linux/Picocom使用の場合は、 `lsusb` 等のコマンドを使用してデバイス名を特定できます。
 
 ```text
 gowin:~$ help
